@@ -23,10 +23,13 @@ jobs:
           gradle-version: '4.9'
 
       - name: Build with Gradle
-        run: gradle build
+        run: |
+          gradle build --stacktrace
+          ls -la build/libs/ || true
 
       - name: Upload Mod JAR
         uses: actions/upload-artifact@v4
         with:
           name: BloxFruitsMod-1.12.2
           path: build/libs/*.jar
+          if-no-files-found: error
